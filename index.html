@@ -26,6 +26,8 @@
         <button class="nav-item" data-view="curriculum"><span class="nav-icon">▤</span> 학사 안내</button>
         <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span> 인물 사전</button>
         <button class="nav-item" data-view="records"><span class="nav-icon">▣</span> 학생 기록실</button>
+        <button class="nav-item" data-view="battle"><span class="nav-icon">⚔</span> 전투 시뮬레이터</button>
+        <button class="nav-item" data-view="exploration"><span class="nav-icon">⌖</span> 탐험 및 수집</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card">
@@ -63,7 +65,7 @@
               <div class="hero-rune">A</div>
               <div class="hero-caption">ARCANE STUDIES<br><strong>EST. 307 M.E.</strong></div>
             </div>
-            <div class="hero-index">01 <span>/</span> 06</div>
+            <div class="hero-index">01 <span>/</span> 08</div>
           </div>
 
           <div class="section-heading"><div><div class="eyebrow muted">MY ACADEMY</div><h2>학생 현황</h2></div><span class="updated-label" id="lastSaved">아직 등록된 학생 정보가 없습니다.</span></div>
@@ -95,6 +97,8 @@
             <button class="shortcut card" data-view="characters"><span>♙</span><strong>인물 사전</strong><small>학생과 교직원 정보</small><b>→</b></button>
             <button class="shortcut card" data-view="records"><span>▣</span><strong>학생 기록실</strong><small>스탯과 개인 기록 관리</small><b>→</b></button>
             <button class="shortcut card" data-view="curriculum"><span>✎</span><strong>수강 및 승급</strong><small>교과목과 승급 기준</small><b>→</b></button>
+            <button class="shortcut card" data-view="battle"><span>⚔</span><strong>전투 시뮬레이터</strong><small>캐릭터·몬스터와 턴제 대련</small><b>→</b></button>
+            <button class="shortcut card" data-view="exploration"><span>⌖</span><strong>탐험 및 수집</strong><small>학교 곳곳의 숨겨진 마력 수집품</small><b>→</b></button>
           </div>
           <div class="notice-strip"><span class="notice-icon">!</span><p><strong>안내</strong> 이 포털은 개인 플레이 기록을 브라우저에 저장하는 초기 버전입니다. 브라우저 데이터 삭제 또는 다른 기기 사용 시 기록이 사라질 수 있으니 학생 기록실에서 JSON 백업을 보관하세요.</p></div>
         </section>
@@ -193,11 +197,59 @@
 
         <section class="view" id="view-records">
           <div class="page-intro"><div class="eyebrow muted">PERSONAL RECORD</div><h1>학생 기록실</h1><p>성장 스탯과 개인 기록을 확인하고, 데이터를 백업하거나 복원할 수 있습니다.</p></div>
-          <div class="records-top"><article class="card records-summary"><span class="mini-label">STUDENT STATUS</span><h2 id="recordName">학생 미등록</h2><p id="recordMeta">학생 정보를 먼저 등록해주세요.</p><div class="summary-bottom"><span>전공 속성</span><strong id="recordMajor">미선택</strong></div></article><article class="card records-summary"><span class="mini-label">BATTLE RECORD</span><h2>전투 전적</h2><div class="battle-counts"><div><strong id="winCount">0</strong><span>승리</span></div><div><strong id="drawCount">0</strong><span>무승부</span></div><div><strong id="lossCount">0</strong><span>패배</span></div></div><p class="field-note">전투 기능은 다음 개발 단계에서 연결할 예정입니다. 현재 전적은 직접 입력할 수 있습니다.</p><button class="text-button" id="editBattle">전적 수정하기 →</button></article></div>
+          <div class="records-top"><article class="card records-summary"><span class="mini-label">STUDENT STATUS</span><h2 id="recordName">학생 미등록</h2><p id="recordMeta">학생 정보를 먼저 등록해주세요.</p><div class="summary-bottom"><span>전공 속성</span><strong id="recordMajor">미선택</strong></div></article><article class="card records-summary"><span class="mini-label">BATTLE RECORD</span><h2>전투 전적</h2><div class="battle-counts"><div><strong id="winCount">0</strong><span>승리</span></div><div><strong id="drawCount">0</strong><span>무승부</span></div><div><strong id="lossCount">0</strong><span>패배</span></div></div><p class="field-note" id="battleExpRecord">누적 전투 경험치: 0 EXP</p><p class="field-note">전투 시뮬레이터 결과가 자동 반영되며, 필요하면 전적을 직접 수정할 수 있습니다.</p><button class="text-button" id="editBattle">전적 수정하기 →</button></article></div>
+          <article class="card collection-record-strip"><div><span class="mini-label">EXPLORATION RECORD</span><h3>탐험 수집 현황</h3><p id="recordCollectionSummary">수집품 0 / 20 · 탐험 지역 0 / 5</p></div><button class="subtle-button" data-view="exploration">수집 도감 열기 →</button></article>
           <article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
           <div class="section-heading"><div><div class="eyebrow muted">DATA MANAGEMENT</div><h2>데이터 백업 및 복원</h2></div></div>
-          <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
+          <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적·전투 경험치, 탐험 및 수집 기록을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
           <article class="danger-zone"><div><strong>모든 포털 데이터 초기화</strong><p>이 브라우저에 저장된 학생 정보와 직접 등록한 인물 데이터가 삭제됩니다.</p></div><button class="danger-button" id="resetAll">전체 초기화</button></article>
+        </section>
+
+        <section class="view" id="view-battle">
+          <div class="page-intro"><div class="eyebrow muted">PRACTICE & COMBAT</div><h1>전투 시뮬레이터</h1><p>학생의 성장 스탯과 전공 속성을 사용해 몬스터 또는 등록한 인물과 턴제 전투를 진행합니다.</p></div>
+          <div class="battle-setup-grid">
+            <article class="card form-card battle-setup-card">
+              <div class="card-heading"><div><span class="mini-label">01 / SELECT OPPONENT</span><h2>대련 상대 선택</h2></div><span class="heading-symbol">⚔</span></div>
+              <label class="field"><span>상대</span><select id="battleOpponent"><option value="monster:practice-dummy">훈련용 허수아비</option></select></label>
+              <p class="field-note">인물 사전에 등록한 캐릭터도 대련 상대로 선택할 수 있습니다. 등록 캐릭터의 전투 능력치는 테스트용 기본값으로 적용됩니다.</p>
+              <div class="battle-player-preview" id="battlePlayerPreview"></div>
+              <button class="primary-button" id="startBattle">대련 시작하기 <span>→</span></button>
+              <div id="battleSetupMessage" class="field-note" aria-live="polite"></div>
+            </article>
+            <article class="card battle-rule-card">
+              <span class="mini-label">BATTLE GUIDE</span><h2>전투 방법</h2>
+              <div class="battle-guide-list">
+                <div><b>일반 공격</b><p>체력과 재련 스탯을 반영한 물리 공격입니다.</p></div>
+                <div><b>속성 마법</b><p>마나를 소모해 강력한 마법 공격을 합니다. 마나가 부족하면 사용할 수 없습니다.</p></div>
+                <div><b>방어</b><p>다음에 받는 공격 피해를 줄입니다.</p></div>
+                <div><b>속성 상성</b><p>불 → 나무 → 땅 → 바람 → 물 → 불 순서로 유리한 상성이 적용됩니다.</p></div>
+              </div>
+              <p class="field-note">전투 피해량과 상성은 현재 버전의 게임 밸런스용 임시 규칙입니다. 세계관의 공식 설정으로 확정된 수치는 아닙니다.</p>
+            </article>
+          </div>
+          <div id="battleArena" class="battle-arena hidden">
+            <div class="battle-arena-heading"><div><span class="mini-label">LIVE MATCH</span><h2>알케어스 모의 대련장</h2></div><span id="battleTurnLabel" class="battle-turn-pill">플레이어 턴</span></div>
+            <div class="battle-units-grid">
+              <article class="card battle-unit player-unit"><div class="unit-top"><span class="mini-label">PLAYER</span><span id="battlePlayerElement" class="element-tag">속성 미선택</span></div><h3 id="battlePlayerName">학생</h3><div class="unit-resource"><div class="resource-label"><span>HP</span><strong id="battlePlayerHpText">100 / 100</strong></div><div class="resource-track hp-track"><i id="battlePlayerHpBar"></i></div></div><div class="unit-resource"><div class="resource-label"><span>MP</span><strong id="battlePlayerMpText">50 / 50</strong></div><div class="resource-track mp-track"><i id="battlePlayerMpBar"></i></div></div><p id="battlePlayerDetail" class="unit-detail">전투 준비</p></article>
+              <div class="battle-vs">VS</div>
+              <article class="card battle-unit enemy-unit"><div class="unit-top"><span class="mini-label">OPPONENT</span><span id="battleEnemyElement" class="element-tag">상대 속성</span></div><h3 id="battleEnemyName">상대</h3><div class="unit-resource"><div class="resource-label"><span>HP</span><strong id="battleEnemyHpText">100 / 100</strong></div><div class="resource-track hp-track"><i id="battleEnemyHpBar"></i></div></div><div class="unit-resource"><div class="resource-label"><span>전투 상태</span><strong id="battleEnemyStatus">대기</strong></div></div><p id="battleEnemyDetail" class="unit-detail">상대 정보</p></article>
+            </div>
+            <div class="card battle-controls-card"><div class="battle-controls-heading"><div><span class="mini-label">YOUR ACTION</span><h3>행동 선택</h3></div><span id="battleRound" class="field-note">ROUND 1</span></div><div class="battle-action-grid"><button class="battle-action" id="battleAttack"><b>⚔</b><strong>일반 공격</strong><small>마나 소모 없음</small></button><button class="battle-action magic-action" id="battleMagic"><b>✧</b><strong>속성 마법</strong><small>마나 15 소모</small></button><button class="battle-action" id="battleGuard"><b>▣</b><strong>방어</strong><small>다음 피해 감소</small></button><button class="battle-action retreat-action" id="battleDraw"><b>Ⅱ</b><strong>대련 종료</strong><small>무승부로 기록</small></button></div><div id="battleActionMessage" class="field-note" aria-live="polite"></div></div>
+            <article class="card battle-log-card"><div class="card-heading"><div><span class="mini-label">COMBAT LOG</span><h2>전투 기록</h2></div><span class="heading-symbol">▤</span></div><ol id="battleLog" class="battle-log"></ol></article>
+            <div id="battleResult" class="card battle-result hidden" aria-live="polite"></div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">RECENT MATCHES</div><h2>최근 대련 기록</h2></div></div>
+          <div id="battleHistory" class="battle-history-list"></div>
+        </section>
+
+        <section class="view" id="view-exploration">
+          <div class="page-intro"><div class="eyebrow muted">CAMPUS EXPLORATION</div><h1>탐험 및 수집</h1><p>알케어스 곳곳을 탐색해 숨겨진 마력의 잔향을 발견하고 학생의 능력치를 성장시키세요.</p></div>
+          <article class="card collection-overview"><div><span class="mini-label">COLLECTION ARCHIVE</span><h2>알케어스 탐험 도감</h2><p>학교 곳곳에 흩어진 수집품을 찾아 기록합니다. 수집품은 한 번만 획득할 수 있으며, 발견 즉시 관련 스탯에 반영됩니다.</p></div><div class="collection-total"><strong id="collectionCount">0 / 20</strong><span>수집 완료</span></div><div class="collection-progress-track"><i id="collectionProgressBar"></i></div><div class="collection-progress-caption"><span id="collectionPercent">0% 발견</span><span id="visitedAreaCount">0 / 5 지역 탐험</span></div></article>
+          <div class="section-heading"><div><div class="eyebrow muted">CAMPUS AREAS</div><h2>탐험 지역</h2></div><span class="updated-label">지역을 선택해 주변을 탐색하세요.</span></div>
+          <div id="explorationAreas" class="exploration-area-grid"></div>
+          <div class="section-heading"><div><div class="eyebrow muted">DISCOVERED ITEMS</div><h2>발견한 수집품</h2></div></div>
+          <div id="collectionGallery" class="collection-gallery"></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><strong>수집 안내</strong> 수집품은 각 지역에서 정해진 목록 중 하나씩 발견됩니다. 한 번 획득한 수집품은 중복 지급되지 않으며, 브라우저 저장 데이터와 JSON 백업에 함께 기록됩니다.</p></div>
         </section>
       </div>
       <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span></footer>
